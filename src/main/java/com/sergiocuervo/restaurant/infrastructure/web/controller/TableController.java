@@ -1,6 +1,8 @@
 package com.sergiocuervo.restaurant.infrastructure.web.controller;
 
+import com.sergiocuervo.restaurant.application.port.in.OrderUseCase;
 import com.sergiocuervo.restaurant.application.port.in.TableUseCase;
+import com.sergiocuervo.restaurant.infrastructure.web.dto.OrderDtos.OrderResponse;
 import com.sergiocuervo.restaurant.infrastructure.web.dto.TableDtos.TableRequest;
 import com.sergiocuervo.restaurant.infrastructure.web.dto.TableDtos.TableResponse;
 import jakarta.validation.Valid;
@@ -14,9 +16,19 @@ import java.util.List;
 public class TableController {
 
     private final TableUseCase tableUseCase;
+    private final OrderUseCase orderUseCase;
 
-    public TableController(TableUseCase tableUseCase) {
+    public TableController(TableUseCase tableUseCase, OrderUseCase orderUseCase) {
         this.tableUseCase = tableUseCase;
+        this.orderUseCase = orderUseCase;
+    }
+
+    /**
+     * Pedido activo (sin pagar ni cancelar) de una mesa. Responde 404 si la mesa está libre.
+     */
+    @GetMapping("/{number}/active-order")
+    public OrderResponse activeOrder(@PathVariable int number) {
+        return OrderResponse.from(orderUseCase.getActiveByTable(number));
     }
 
     @GetMapping

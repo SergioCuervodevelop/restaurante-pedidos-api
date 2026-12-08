@@ -109,6 +109,24 @@ class OrderFlowIntegrationTest {
     }
 
     @Test
+    void activeOrderOfATableIsFoundUntilItIsPaidOrCancelled() throws Exception {
+        mockMvc.perform(get("/api/tables/{number}/active-order", 5))
+                .andExpect(status().isNotFound());
+
+        long orderId = openOrder(5);
+
+        mockMvc.perform(get("/api/tables/{number}/active-order", 5))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(orderId));
+
+        mockMvc.perform(patch("/api/orders/{id}/cancel", orderId))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/tables/{number}/active-order", 5))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void unknownOrderReturnsNotFound() throws Exception {
         mockMvc.perform(get("/api/orders/{id}", 9999))
                 .andExpect(status().isNotFound())

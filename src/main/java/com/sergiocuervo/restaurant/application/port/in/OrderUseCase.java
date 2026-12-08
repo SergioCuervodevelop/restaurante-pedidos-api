@@ -24,5 +24,7 @@ public interface OrderUseCase {
 
     Order getById(Long orderId);
 
+    Order getActiveByTable(int tableNumber);
+
     List<Order> listByStatus(OrderStatus status);
 }

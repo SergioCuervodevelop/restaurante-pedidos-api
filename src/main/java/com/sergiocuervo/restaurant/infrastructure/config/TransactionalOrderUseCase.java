@@ -71,6 +71,12 @@ public class TransactionalOrderUseCase implements OrderUseCase {
 
     @Override
     @Transactional(readOnly = true)
+    public Order getActiveByTable(int tableNumber) {
+        return delegate.getActiveByTable(tableNumber);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<Order> listByStatus(OrderStatus status) {
         return delegate.listByStatus(status);
     }
