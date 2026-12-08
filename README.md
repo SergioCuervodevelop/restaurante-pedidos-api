@@ -83,6 +83,7 @@ No necesitan PostgreSQL: usan H2 en memoria con las mismas migraciones de Flyway
 |---|---|---|
 | GET | `/api/tables` | Lista las mesas y su estado |
 | POST | `/api/tables` | Crea una mesa |
+| GET | `/api/tables/{number}/active-order` | Pedido sin pagar de la mesa (404 si está libre) |
 
 ### Pedidos
 
@@ -183,8 +184,15 @@ Las reglas viven en el dominio (`Order`, `Bill`), no en los servicios ni en los 
 
 ## Git
 
-- `main`: versión estable.
+Se sigue git flow:
+
+- `main`: versiones publicadas, cada una con su etiqueta (`v1.0.0`, `v1.1.0`, ...).
 - `develop`: integración del trabajo en curso.
+- `feature/...`: una rama por funcionalidad, que se integra a `develop`.
+
+## Frontend
+
+La interfaz web está en [restaurante-pedidos-web](https://github.com/SergioCuervodevelop/restaurante-pedidos-web).
 
 ## Autor
 
