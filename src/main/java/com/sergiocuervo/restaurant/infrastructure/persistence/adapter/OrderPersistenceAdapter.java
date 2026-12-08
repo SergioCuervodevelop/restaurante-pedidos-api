@@ -9,6 +9,7 @@ import com.sergiocuervo.restaurant.infrastructure.persistence.entity.OrderItemEn
 import com.sergiocuervo.restaurant.infrastructure.persistence.repository.OrderJpaRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -70,6 +71,16 @@ public class OrderPersistenceAdapter implements OrderRepository {
     @Override
     public List<Order> findByStatus(OrderStatus status) {
         return jpaRepository.findByStatusOrderByCreatedAtAsc(status).stream().map(this::toDomain).toList();
+    }
+
+    @Override
+    public Optional<Order> findActiveByTableId(Long tableId) {
+        List<OrderStatus> activeStatuses = Arrays.stream(OrderStatus.values())
+                .filter(OrderStatus::isActive)
+                .toList();
+        return jpaRepository
+                .findFirstByTableIdAndStatusInOrderByCreatedAtDesc(tableId, activeStatuses)
+                .map(this::toDomain);
     }
 
     private Order toDomain(OrderEntity entity) {

@@ -94,6 +94,14 @@ public class OrderService implements OrderUseCase {
     }
 
     @Override
+    public Order getActiveByTable(int tableNumber) {
+        RestaurantTable table = tableRepository.findByNumber(tableNumber)
+                .orElseThrow(() -> new NotFoundException("No existe la mesa " + tableNumber));
+        return orderRepository.findActiveByTableId(table.getId())
+                .orElseThrow(() -> new NotFoundException("La mesa " + tableNumber + " no tiene un pedido activo"));
+    }
+
+    @Override
     public List<Order> listByStatus(OrderStatus status) {
         return orderRepository.findByStatus(status);
     }
