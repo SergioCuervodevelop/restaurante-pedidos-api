@@ -13,4 +13,9 @@ public interface OrderRepository {
     Optional<Order> findById(Long id);
 
     List<Order> findByStatus(OrderStatus status);
+
+    /**
+     * Pedido abierto, en cocina o servido (es decir, sin pagar ni cancelar) de una mesa.
+     */
+    Optional<Order> findActiveByTableId(Long tableId);
 }
